@@ -26,6 +26,8 @@ An NDPI file can also contain non-tiled images. If these images are part of a py
 
 The macro page in NDPI files images the whole slide, including the label. The label and overview are created by cropping the macro image.
 
+[[Hamamatsu NDPI Format]]
+
 ### Philips TIFF
 
 The Philips TIFF format allows sparse (missing) tiles. For missing tiles, opentile currently returns a blank (white) tile image using the same JPEG header as the rest of the image.
@@ -33,6 +35,8 @@ The Philips TIFF format allows sparse (missing) tiles. For missing tiles, openti
 ### Aperio SVS
 
 Some Aperio SVS files contain corrupted tile data at the edges of non-base pyramidal levels. This appears as zero-byte tiles or tiles with invalid pixel data. opentile detects this corruption and returns downscaled image data from lower levels instead. Associated images (label, overview) are not yet handled correctly.
+
+[[Aperio SVS Format]]
 
 ### 3DHistech TIFF
 
