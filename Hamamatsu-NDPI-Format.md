@@ -4,5 +4,12 @@ A ndpi-file can also contain non-tiled images. If these are part of a pyramidal 
 
 The macro page in ndpi-files images the whole slide including label. A label and overview is created by cropping the macro image.
 
+## TIFF Tags
+
+| Tag | Description |
+| :---     | :---     |
+| ImageWidth | Width of the image |
+| ImageHeight | Height of the image |
+
 ## References
 * https://openslide.org/formats/hamamatsu/
