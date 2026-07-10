@@ -57,3 +57,17 @@ Ventana BIF files store a single-file pyramidal tiled BigTIFF with overlapping t
 ## Which platforms are supported?
 
 opentile requires Python 3.9.
+
+## Installation
+
+opentile is available on PyPI:
+
+```
+pip install opentile
+```
+
+Or on Debian based system, prefer `pipx`:
+
+```
+pipx install --force wsidicomizer[openslide]
+```
