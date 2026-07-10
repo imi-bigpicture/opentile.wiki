@@ -3,3 +3,6 @@ The Ndpi-format uses non-rectangular tile size typically 8 pixels high, i.e. str
 A ndpi-file can also contain non-tiled images. If these are part of a pyramidal series, opentile tiles the image.
 
 The macro page in ndpi-files images the whole slide including label. A label and overview is created by cropping the macro image.
+
+## References
+* https://openslide.org/formats/hamamatsu/
