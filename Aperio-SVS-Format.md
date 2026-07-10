@@ -32,6 +32,32 @@ TiffPageSeries 3  'Macro'  431x1280x3  uint8  YXS  svs  1 Pages
 ...
 ```
 
+## ICC Profile
+
+Some SVS file do provide an ICC Profile. opentile extract both the raw byte as well a high level description. Typically the ICC Profile name can be any of:
+
+* AT2
+* ScanScope v1
+* Segue_v1
+* Segue_v3
+
+Example:
+
+```
+$ file scanscope.icc
+scanscope.icc: Microsoft color profile 2.4, type APPL, RGB/Lab-scnr device by LOGO, 141992 bytes, 15-10-2007 14:30:02
+$ iccdump scanscope.icc | tail
+  type     'desc'
+  offset   141888
+  size     103
+TextDescription:
+  ASCII data, length 13 chars:
+    0x0000: ScanScope v1
+  No Unicode data
+  ScriptCode Data, Code 0x0, length 13 chars:
+    0x0000: ScanScope v1
+```
+
 ## Metadata
 
 * https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/svs/svs_metadata.py
