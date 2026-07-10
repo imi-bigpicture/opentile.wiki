@@ -1,40 +1,55 @@
-## What is the purpose of opentile
+## What is the purpose of opentile?
 
-opentile is a Python library for reading tiles from WSI TIFF files. The aims of the project are:
+opentile is a Python library for reading tiles from WSI TIFF files. The project's goals are:
 
-* Allow compressed tiles to be losslessly read from WSI TIFFS using 2D coordinates (tile position x, y),
-* Provide a unified interface for relevant metadata,
-* Support file formats supported by tifffile that have a non-overlapping tile structure, as well as formats whose tiles overlap their neighbours (Trestle, Ventana), for which the de-overlapped tile placement is also exposed.
-* opentile does not provide methods for reading regions from images (e.g. `get_region`()). See [openslide-python](https://github.com/openslide/openslide-python), [tiffslide](https://github.com/bayer-science-for-a-better-life/tiffslide), or [wsidicomizer](https://github.com/imi-bigpicture/wsidicomizer) for such use.
+- Allow compressed tiles to be read losslessly from WSI TIFFs using 2D coordinates (tile position x, y).
+- Provide a unified interface for relevant metadata.
+- Support formats handled by tifffile with non-overlapping tile layouts, as well as formats with overlapping tiles (Trestle, Ventana), where de-overlapped tile placement is also exposed.
+
+opentile does not provide methods for reading image regions (for example, `get_region()`). For that use case, see openslide-python, tiffslide, or wsidicomizer.
 
 ## Usage areas of opentile
 
-Intend is provide a layer of abstraction over different private vendor format in the WSI field. This allow one easier transmuxing (lossless conversion) from one private vendor format (eg. NDPI) into a publicly defined one (eg. DICOM WSI).
+opentile is intended to provide an abstraction layer over private vendor formats in the WSI field. This makes transmuxing (lossless conversion) from one private vendor format (for example, NDPI) to a public format (for example, DICOM WSI) easier.
 
 ## How complete is opentile?
 
-The following description of the workings of the implemented file formats does not include the additional specifics for each format that is handled by tifffile. Additional formats supported by tifffile are likely to be added in future releases.
+The following description of implemented formats does not include all format-specific details already handled internally by tifffile. Additional tifffile-supported formats are likely to be added in future releases.
 
-Formats whose tiles overlap their neighbors (Trestle, Ventana) still serve the raw overlapping source tiles by grid position, and additionally expose TiffImage.overlap (a TileOverlap) giving the de-overlapped level size and the position of each source tile, so a consumer can compose non-overlapping output tiles.
+Formats with overlapping tiles (Trestle, Ventana) still expose raw overlapping source tiles by grid position. In addition, opentile exposes `TiffImage.overlap` (a `TileOverlap`) with the de-overlapped level size and each source tile position, so consumers can compose non-overlapping output tiles.
 
-Hamamatsu Ndpi The Ndpi-format uses non-rectangular tile size typically 8 pixels high, i.e. stripes. To form tiles, first multiple stripes are concatenated to form a frame covering the tile region. Second, if the stripes are longer than the tile width, the tile is cropped out of the frame. The concatenation and crop transformations are performed losslessly.
+### Hamamatsu NDPI
 
-A ndpi-file can also contain non-tiled images. If these are part of a pyramidal series, opentile tiles the image.
+The NDPI format uses non-rectangular tiles, typically 8 pixels high (stripes). To produce tiles, multiple stripes are first concatenated to create a frame covering the tile region. If stripes are longer than the tile width, the tile is then cropped from the frame. Both concatenation and cropping are performed losslessly.
 
-The macro page in ndpi-files images the whole slide including label. A label and overview is created by cropping the macro image.
+An NDPI file can also contain non-tiled images. If these images are part of a pyramidal series, opentile tiles them.
 
-Philips tiff The Philips tiff-format allows tiles to be sparse, i.e. missing. For such tiles, opentile instead provides a blank (currently white) tile image using the same jpeg header as the rest of the image.
+The macro page in NDPI files images the whole slide, including the label. The label and overview are created by cropping the macro image.
 
-Aperio svs Some Asperio svs-files have corrupt tile data at edges of non-base pyramidal levels. This is observed as tiles with 0-byte length and tiles with incorrect pixel data. opentile detects such corruption and instead returns downscaled image data from lower levels. Associated images (label, overview) are currently not handled correctly.
+### Philips TIFF
 
-3DHistech tiff Only the pyramidal levels are supported (not overviews or labels).
+The Philips TIFF format allows sparse (missing) tiles. For missing tiles, opentile currently returns a blank (white) tile image using the same JPEG header as the rest of the image.
 
-OME tiff Metadata parsing is not yet implemented.
+### Aperio SVS
 
-Trestle tiff Trestle tiff-files (identified by a Software tag starting with MedScan) store tiles that overlap their neighbors by a fixed per-level amount. The recorded overlap is used to place each tile on the de-overlapped level (see the note on overlapping formats above).
+Some Aperio SVS files contain corrupted tile data at the edges of non-base pyramidal levels. This appears as zero-byte tiles or tiles with invalid pixel data. opentile detects this corruption and returns downscaled image data from lower levels instead. Associated images (label, overview) are not yet handled correctly.
 
-Ventana bif Ventana bif-files store a single-file pyramidal tiled BigTIFF whose tiles overlap. The per-boundary overlaps and each scanned area's origin are parsed from the EncodeInfo XMP (serpentine-indexed), and multi-area slides are supported. Already-stitched (non-overlapping) Ventana tiff files are also read, as a plain tiled pyramid.
+### 3DHistech TIFF
 
-## Which platforms are supported
+Only pyramidal levels are supported (not overviews or labels).
 
-opentile requires python 3.9
+### OME TIFF
+
+Metadata parsing is not yet implemented.
+
+### Trestle TIFF
+
+Trestle TIFF files (identified by a `Software` tag starting with `MedScan`) store tiles that overlap their neighbors by a fixed amount per level. The recorded overlap is used to place each tile on the de-overlapped level (see the note on overlapping formats above).
+
+### Ventana BIF
+
+Ventana BIF files store a single-file pyramidal tiled BigTIFF with overlapping tiles. Per-boundary overlaps and each scanned area's origin are parsed from EncodeInfo XMP (serpentine-indexed), and multi-area slides are supported. Already-stitched (non-overlapping) Ventana TIFF files are also read as a plain tiled pyramid.
+
+## Which platforms are supported?
+
+opentile requires Python 3.9.
