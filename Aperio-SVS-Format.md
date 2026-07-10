@@ -1,3 +1,64 @@
-Some Asperio svs-files have corrupt tile data at edges of non-base pyramidal levels. This is observed as tiles with 0-byte length and tiles with incorrect pixel data. opentile detects such corruption and instead returns downscaled image data from lower levels. Associated images (label, overview) are currently not handled correctly.
+Some Asperio SVS files have corrupt tile data at edges of non-base pyramidal levels. This is observed as tiles with
+0-byte length and tiles with incorrect pixel data. opentile detects such corruption and instead returns downscaled image
+data from lower levels. Associated images (label, overview) are currently not handled correctly.
+
+## Tiles Organization
+
+* https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/svs/svs_tiler.py
+
+| TIFFPageSeries      | opentile type    |
+|---------------------|------------------|
+| name == "Baseline"  | level series     |
+| name == "Label"     | label series     |
+| name == "Macro"     | overview series  |
+| name == "Thumbnail" | thumbnail series |
+
+Example:
+
+```
+$ tifffile --maxplots=0 openslide.cs.cmu.edu/download/openslide-testdata/Aperio/CMU-1.svs | head
+
+Reading TIFF header: 0.126065 s
+Generating report:   0.022012 s
+
+TiffFile 'CMU-1.svs'  169.33 MiB  6 Pages  4 Series  svs
+
+TiffPageSeries 0  'Baseline'  32914x46000x3  uint8  YXS  svs  3 Levels  1 Pages
+TiffPageSeries 1  'Thumbnail'  732x1024x3  uint8  YXS  svs  1 Pages
+TiffPageSeries 2  'Label'  463x387x3  uint8  YXS  svs  1 Pages
+TiffPageSeries 3  'Macro'  431x1280x3  uint8  YXS  svs  1 Pages
+...
+```
+
+## Metadata
+
+* https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/svs/svs_metadata.py
+
+Metadata are extracted from TIFF ImageDescription (Tag 270). This tag contains a string with key-value pairs separated
+by the pipe
+character "|". The key-value pairs are in the format "key = value". The following table lists some of the keys that can
+be found in the ImageDescription tag, along with their descriptions and example values.
+
+| Aperio Key   | opentile metadata         | Example Value              |
+|:-------------|:--------------------------|:---------------------------|
+| AppMag       | Magnification             | Eg. 20                     |
+| MPP          | MPP                       | Eg. 0.2498                 |
+| Title        | Label Text                | Eg. univ missouri 07.15.09 |
+| ScanScope ID | Scanner Serial Number     | Eg. CPAPERIOCS             |
+| ScannerType  | Scanner Model             | Eg. GT450                  |
+| Header       | Scanner Software Versions | Eg. v12.4.7                |
+| Date         | Acquisition DateTime      | Eg. 07/16/09               |
+| Time         | Acquisition DateTime      | Eg. 18:15:06               |
+| Time Zone    | Acquisition DateTime      | Eg. GMT-08:00              |
+
+Example:
+
+```
+$ tiffinfo openslide.cs.cmu.edu/download/openslide-testdata/Aperio/JP2K-33003-1.svs | grep -A 1 ImageDescription
+  ImageDescription: Aperio Image Library v10.0.50
+16000x17597 [0,100 15374x17497] (256x256) J2K/YUV16 Q=70|AppMag = 40|StripeWidth = 1000|ScanScope ID = SS1283|Filename = 6797|Title = univ missouri 07.15.09|Date = 07/16/09|Time = 18:15:06|User = 93d70f65-3b32-4072-ba6a-bd6785a781be|MPP = 0.2498|Left = 39.010742|Top = 14.299895|LineCameraSkew = -0.003035|LineAreaXOffset = 0.000000|LineAreaYOffset = 0.000000|Focus Offset = -0.001000|DSR ID = homer|ImageID = 6797|OriginalWidth = 16000|Originalheight = 17597|Filtered = 3|ICC Profile = ScanScope v1
+```
+
 ## References
+
 * https://openslide.org/formats/aperio/
