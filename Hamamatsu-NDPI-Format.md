@@ -9,7 +9,7 @@ A NDPI file can also contain non-tiled images. If these are part of a pyramidal 
 The macro page in NDPI files images the whole slide including label. Label and overview are created by cropping the
 macro image.
 
-## Organisation
+## Tiles Organisation
 
 * https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/ndpi/ndpi_tiler.py
 
@@ -37,7 +37,7 @@ TiffPageSeries 2  'Map'  200x588  uint8  YX  ndpi  1 Pages  @4507912891
 ...
 ```
 
-## TIFF Tags
+## Metadata
 
 * https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/ndpi/ndpi_metadata.py
 
