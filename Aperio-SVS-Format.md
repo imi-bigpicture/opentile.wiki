@@ -34,7 +34,7 @@ TiffPageSeries 3  'Macro'  431x1280x3  uint8  YXS  svs  1 Pages
 
 ## ICC Profile
 
-Some SVS file do provide an ICC Profile. opentile extract both the raw byte as well a high level description. Typically the ICC Profile name can be any of:
+Some SVS file do provide an ICC Profile (TIFF Tag 34675). opentile extract both the raw byte as well a high level description. Typically the ICC Profile name can be any of:
 
 * AT2
 * ScanScope v1
