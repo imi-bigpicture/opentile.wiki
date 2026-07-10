@@ -37,6 +37,10 @@ TiffPageSeries 2  'Map'  200x588  uint8  YX  ndpi  1 Pages  @4507912891
 ...
 ```
 
+## ICC Profile
+
+The actual NDPI file does not contain any ICC Profile. The internal JPEG bitstream are supposely assumed to be express in sRGB.
+
 ## Metadata
 
 * https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/ndpi/ndpi_metadata.py
