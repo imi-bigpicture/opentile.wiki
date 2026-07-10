@@ -44,6 +44,12 @@ Some SVS file do provide an ICC Profile. opentile extract both the raw byte as w
 Example:
 
 ```
+$ tiffdump openslide.cs.cmu.edu/download/openslide-testdata/Aperio/CMU-1.svs
+openslide.cs.cmu.edu/download/openslide-testdata/Aperio/CMU-1.svs:
+Magic: 0x4949 <little-endian> Version: 0x2a <ClassicTIFF>
+Directory 0: offset 157121040 (0x95d7a10) next 157593686 (0x964b056)
+[...]
+ICC Profile (34675) UNDEFINED (7) 141992<00 0x2 0x2a 0xa8 0x41 0x50 0x50 0x4c 0x2 0x40 00 00 0x73 0x63 0x6e 0x72 0x52 0x47 0x42 0x20 0x4c 0x61 0x62 0x20 ...>
 $ file scanscope.icc
 scanscope.icc: Microsoft color profile 2.4, type APPL, RGB/Lab-scnr device by LOGO, 141992 bytes, 15-10-2007 14:30:02
 $ iccdump scanscope.icc | tail
