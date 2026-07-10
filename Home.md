@@ -65,16 +65,3 @@ opentile is available on PyPI:
 ```
 pip install opentile
 ```
-
-Or on Debian based system, prefer `pipx`:
-
-```
-pipx install --force wsidicomizer[openslide]
-```
-
-To check your current installed version:
-
-```
-$ pipx runpip wsidicomizer list | grep wsidicomizer
-wsidicomizer         0.28.0
-```
