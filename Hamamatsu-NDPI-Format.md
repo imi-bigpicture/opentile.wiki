@@ -64,7 +64,7 @@ opentile only consider the TIFF tags from the first directory (first page). Typi
 | Software            | 305    | Software                   | Eg. NDP.scan or NZAcquire  |
 | DateTime            | 306    | Date Time of Acquisition   | Eg. 2009:12:31 09:11:46    |
 | Magnification       | 65421  | Magnification of the image (aka SourceLens ) | Eg. 20.0                   |
-| SliceLabel          | 65427  | Slice Label                | Eg. Dguok_A_6275_Con_OV_01 |
+| SliceLabel          | 65427  | Slice Label (aka Reference)               | Eg. Dguok_A_6275_Con_OV_01 |
 | ScannerSerialNumber | 65442  | Scanner Serial Number      | Eg. 000231                 |
 
 ## References
