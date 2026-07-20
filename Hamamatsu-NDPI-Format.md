@@ -66,6 +66,7 @@ opentile only consider the TIFF tags from the first directory (first page). Typi
 | Magnification       | 65421  | Magnification of the image (aka SourceLens ) | Eg. 20.0                   |
 | SliceLabel          | 65427  | Slice Label (aka Reference)               | Eg. Dguok_A_6275_Con_OV_01 |
 | ScannerSerialNumber | 65442  | Scanner Serial Number      | Eg. 000231                 |
+| Comments | 65449  | PropertyMap (aka CalibrationInfo)| Eg. Created=2019/01/11\r\nUpda ...|
 
 ## References
 
