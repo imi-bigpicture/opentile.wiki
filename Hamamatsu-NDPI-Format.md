@@ -13,13 +13,13 @@ macro image.
 
 * https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/ndpi/ndpi_tiler.py
 
-| TIFFPageSeries  | opentile type                               |
-|-----------------|---------------------------------------------|
-| index == 0      | level series                                |
-| name == "Macro" | overview series                             |
-| name == "Map"   | unused currently                            |
-| none            | label series (derived from overview series) |
-| none            | no thumbnail                                |
+| TIFFPageSeries  | TIFF Tag | opentile type                               |
+|-----------------|-----------|----------------------------------|
+| index == 0      | 65421 (FLOAT) > 0 (eg. 40.0... 0.15625)| level series                                |
+| name == "Macro" | 65421 (FLOAT) = -1.0 |overview image (single TIFF Dir)                             |
+| name == "Map"   | 65421 (FLOAT) = -2.0 |Map image (single TIFF Dir, unused currently)                           |
+| none            | none |label series (derived from overview series) |
+| none            | none |no thumbnail                                |
 
 Example:
 
