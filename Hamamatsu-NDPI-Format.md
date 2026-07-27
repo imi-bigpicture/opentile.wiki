@@ -39,7 +39,8 @@ TiffPageSeries 2  'Map'  200x588  uint8  YX  ndpi  1 Pages  @4507912891
 
 ## ICC Profile
 
-The actual NDPI file does not contain any ICC Profile. The internal JPEG bitstream are supposely assumed to be express in sRGB.
+The actual NDPI file does not contain any ICC Profile. The internal JPEG bitstream are supposely assumed to be express
+in sRGB.
 
 ## Metadata
 
@@ -47,27 +48,28 @@ The actual NDPI file does not contain any ICC Profile. The internal JPEG bitstre
 
 opentile only consider the TIFF tags from the first directory (first page). Typically:
 
-| Tag                 | Number | Description                | Example Value              |
-|:--------------------|:-------|:---------------------------|:---------------------------|
-| ImageWidth          | 256    | Width of the image         | Eg. 51200                  |
-| ImageLength         | 257    | Height of the image        | Eg. 38144                  |
-| BitsPerSample       | 258    | Bits Per Sample            | Always: 8 8 8              |
-| SamplesPerPixel     | 277    | Samples Per Pixel          | Always: 3                  |
-| RowsPerStrip        | 278    | Rows Per Strip             | Eg. 38144                  |
-| Compression         | 259    | Compresions of the image   | Always: 7 (=JPEG)          |
-| Photometric         | 262    | Photometric Interpretation | Always: 6 (=YCBCR)         |
-| Make                | 271    | Make                       | Always: Hamamatsu          |
-| Model               | 272    | Model                      | Eg. NanoZoomer             |
-| XResolution         | 282    | X Resolution               | Eg. 21910                  |
-| YResolution         | 283    | Y Resolution               | Eg. 21975                  |
-| ResolutionUnit      | 296    | Resolution Unit            | Always: 3 (=CENTIMETER)    |
-| Software            | 305    | Software                   | Eg. NDP.scan or NZAcquire  |
-| DateTime            | 306    | Date Time of Acquisition   | Eg. 2009:12:31 09:11:46    |
-| Magnification       | 65421  | Magnification of the image (aka SourceLens ) | Eg. 20.0                   |
-| SliceLabel          | 65427  | Slice Label (aka Reference)               | Eg. Dguok_A_6275_Con_OV_01 |
-| ScannerSerialNumber | 65442  | Scanner Serial Number      | Eg. 000231                 |
-| Comments | 65449  | PropertyMap (aka CalibrationInfo)| Eg. Created=2019/01/11\r\nUpda ...|
+| Tag                 | Number | Description                                  | Example Value                      |
+|:--------------------|:-------|:---------------------------------------------|:-----------------------------------|
+| ImageWidth          | 256    | Width of the image                           | Eg. 51200                          |
+| ImageLength         | 257    | Height of the image                          | Eg. 38144                          |
+| BitsPerSample       | 258    | Bits Per Sample                              | Always: 8 8 8                      |
+| SamplesPerPixel     | 277    | Samples Per Pixel                            | Always: 3                          |
+| RowsPerStrip        | 278    | Rows Per Strip                               | Eg. 38144                          |
+| Compression         | 259    | Compresions of the image                     | Always: 7 (=JPEG)                  |
+| Photometric         | 262    | Photometric Interpretation                   | Always: 6 (=YCBCR)                 |
+| Make                | 271    | Make                                         | Always: Hamamatsu                  |
+| Model               | 272    | Model                                        | Eg. NanoZoomer                     |
+| XResolution         | 282    | X Resolution                                 | Eg. 21910                          |
+| YResolution         | 283    | Y Resolution                                 | Eg. 21975                          |
+| ResolutionUnit      | 296    | Resolution Unit                              | Always: 3 (=CENTIMETER)            |
+| Software            | 305    | Software                                     | Eg. NDP.scan or NZAcquire          |
+| DateTime            | 306    | Date Time of Acquisition                     | Eg. 2009:12:31 09:11:46            |
+| Magnification       | 65421  | Magnification of the image (aka SourceLens ) | Eg. 20.0                           |
+| SliceLabel          | 65427  | Slice Label (aka Reference)                  | Eg. Dguok_A_6275_Con_OV_01         |
+| ScannerSerialNumber | 65442  | Scanner Serial Number                        | Eg. 000231                         |
+| Comments            | 65449  | PropertyMap (aka CalibrationInfo)            | Eg. Created=2019/01/11\r\nUpda ... |
 
 ## References
 
 * https://openslide.org/formats/hamamatsu/
+* https://nanozoomer.hamamatsu.com/eu/en/SDK-API/Our-file-format.html
