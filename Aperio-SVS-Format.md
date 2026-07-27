@@ -34,12 +34,15 @@ TiffPageSeries 3  'Macro'  431x1280x3  uint8  YXS  svs  1 Pages
 
 ## ICC Profile
 
-Some SVS file do provide an ICC Profile (TIFF Tag 34675). opentile extract both the raw byte as well a high level description. Typically the ICC Profile name can be any of:
+Some SVS file do provide an ICC Profile (TIFF Tag 34675). `opentile` extract both the raw byte as well a high level
+description. Typically, the ICC Profile name can be any of:
 
-* AT2
-* ScanScope v1
-* Segue_v1
-* Segue_v3
+| ColorSpace   | ICC Profile description                                                                                                                                                        |
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| AT2          | Microsoft color profile 4.0, type SICC, RGB/XYZ-scnr device by SICC, 1687824 bytes, 6-5-2013 19:20:12, transparent, relative colorimetric, 0xb5a5761d7db0bb21 MD5 'AT2'        |
+| ScanScope v1 | Microsoft color profile 2.4, type APPL, RGB/Lab-scnr device by LOGO, 141992 bytes, 15-10-2007 14:30:02                                                                         |
+| Segue_v1     | Microsoft color profile 4.0, type SICC, RGB/XYZ-scnr device by SICC, 13113264 bytes, 21-8-2016 14:56:32, transparent, relative colorimetric, 0x9bbdcaae706171a9 MD5 'Segue_v1' |
+| Segue_v3     | Microsoft color profile 4.0, type SICC, RGB/XYZ-scnr device by SICC, 13113264 bytes, 9-8-2021 18:14:24, transparent, relative colorimetric, 0xd7720e141e23c961 MD5 'Segue_v3'  |
 
 Example:
 
@@ -69,9 +72,8 @@ TextDescription:
 * https://github.com/imi-bigpicture/opentile/blob/main/opentile/formats/svs/svs_metadata.py
 
 Metadata are extracted from TIFF ImageDescription (Tag 270). This tag contains a string with key-value pairs separated
-by the pipe
-character "|". The key-value pairs are in the format "key = value". The following table lists some of the keys that can
-be found in the ImageDescription tag, along with their descriptions and example values.
+by the pipe character "|". The key-value pairs are in the format "key = value". The following table lists some of the
+keys that can be found in the ImageDescription tag, along with their descriptions and example values.
 
 | Aperio Key   | opentile metadata         | Example Value              |
 |:-------------|:--------------------------|:---------------------------|
