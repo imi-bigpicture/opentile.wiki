@@ -4,7 +4,7 @@ opentile is a Python library for reading tiles from WSI TIFF files. The project'
 
 - Allow compressed tiles to be read losslessly from WSI TIFFs using 2D coordinates (tile position x, y).
 - Provide a unified interface for relevant metadata.
-- Support formats handled by tifffile with non-overlapping tile layouts, as well as formats with overlapping tiles (Trestle, Ventana), where de-overlapped tile placement is also exposed.
+- Support formats handled by [tifffile](https://github.com/cgohlke/tifffile) with non-overlapping tile layouts, as well as formats with overlapping tiles (Trestle, Ventana), where de-overlapped tile placement is also exposed.
 
 opentile does not provide methods for reading image regions (for example, `get_region()`). For that use case, see openslide-python, tiffslide, or wsidicomizer.
 
