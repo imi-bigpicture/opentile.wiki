@@ -39,7 +39,8 @@ TiffPageSeries 2  'Map'  200x588  uint8  YX  ndpi  1 Pages  @4507912891
 
 ## ICC Profile
 
-The actual NDPI file contains no ICC profile, so the internal JPEG bitstream is presumably expressed in `sRGB`.
+The actual NDPI file contains no explicit ICC profile, so the internal JPEG bitstream is presumably expressed in `sRGB`. This is technically wrong, since NDP.View2 is loading a Color Profile based on the Scanner info, see:
+* https://github.com/imi-bigpicture/opentile/issues/107
 
 ## Metadata
 
