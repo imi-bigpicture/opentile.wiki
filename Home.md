@@ -57,7 +57,7 @@ Ventana BIF files store a single-file pyramidal tiled BigTIFF with overlapping t
 
 ## Which platforms are supported?
 
-opentile requires Python 3.9.
+opentile requires Python 3.12.
 
 ## Installation
 
