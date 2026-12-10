@@ -39,7 +39,17 @@ TiffPageSeries 2  'Map'  200x588  uint8  YX  ndpi  1 Pages  @4507912891
 
 ## ICC Profile
 
-The actual NDPI file contains no explicit ICC profile, so the internal JPEG bitstream is presumably expressed in `sRGB`. This is technically wrong, since NDP.View2 is loading a Color Profile based on the Scanner info, see:
+It has been acknowledge by Hamamatsu legal team that multiple ICC profiles are being used:
+
+| Product        | ICC profile origin                                |
+|----------------|--------------------------------------------------|
+| NanoZoomer SQ  | HPK-created profiles using FFEI software         |
+| S210           | HPK-created profiles using FFEI software         |
+| S60            | HPK-created profiles using FFEI software         |
+| S360           | HPK-created profiles using FFEI software         |
+| NZDicomMD      | HPUK-created profiles, linear or sRGB-equivalent |
+
+Ref:
 * https://github.com/imi-bigpicture/opentile/issues/107
 
 ## Metadata
